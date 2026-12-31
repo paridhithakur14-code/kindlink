@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Adoption | KindLink</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/adoption.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="../index.html"
+           class="logo">
+
+            <span class="logo-icon">K</span>
+
+            <span>
+                Kind<span>Link</span>
+            </span>
+
+        </a>
+
+
+        <nav class="nav-menu"
+             id="navMenu">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="causes.html">
+                Causes
+            </a>
+
+            <a href="emergency.html">
+                Emergency
+            </a>
+
+            <a href="adoption.html"
+               class="active">
+                Adoption
+            </a>
+
+            <a href="volunteer.html">
+                Volunteer
+            </a>
+
+            <a href="stories.html">
+                Stories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="causes.html"
+               class="donate-btn">
+                Donate
+            </a>
+
+            <a href="login.html"
+               class="login-btn">
+                Login
+            </a>
+
+        </div>
+
+
+        <button class="menu-toggle"
+                id="menuToggle">
+
+            ☰
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="adoption-hero">
+
+    <div class="container">
+
+        <div class="adoption-hero-content">
+
+            <span class="section-label">
+                FIND A FRIEND
+            </span>
+
+            <h1>
+                Give a loving
+                <span>home.</span>
+            </h1>
+
+            <p>
+                Every animal deserves a safe place to call home.
+                Discover animals waiting for their forever family.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     ADOPTION STATISTICS
+========================================= -->
+
+<section class="adoption-stats">
+
+    <div class="container">
+
+        <div class="adoption-stat-grid">
+
+            <div class="adoption-stat">
+
+                <strong id="animalsRescuedStat">
+                    —
+                </strong>
+
+                <span>
+                    Animals rescued
+                </span>
+
+            </div>
+
+
+            <div class="adoption-stat">
+
+                <strong id="animalsAvailableStat">
+                    —
+                </strong>
+
+                <span>
+                    Waiting for homes
+                </span>
+
+            </div>
+
+
+            <div class="adoption-stat">
+
+                <strong id="animalsAdoptedStat">
+                    —
+                </strong>
+
+                <span>
+                    Successful adoptions
+                </span>
+
+            </div>
+
+
+            <div class="adoption-stat">
+
+                <strong id="partnerSheltersStat">
+                    —
+                </strong>
+
+                <span>
+                    Partner shelters
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     ADOPTION BROWSER
+========================================= -->
+
+<section class="adoption-browser">
+
+    <div class="container">
+
+
+        <!-- SEARCH -->
+
+        <div class="adoption-toolbar">
+
+            <div class="animal-search">
+
+                <span>
+                    🔎
+                </span>
+
+                <input
+                    type="text"
+                    id="animalSearch"
+                    placeholder="Search by animal name...">
+
+            </div>
+
+
+            <select id="locationFilter">
+
+                <option value="all">
+                    All locations
+                </option>
+
+                <option value="delhi">
+                    Delhi
+                </option>
+
+                <option value="mumbai">
+                    Mumbai
+                </option>
+
+                <option value="pune">
+                    Pune
+                </option>
+
+                <option value="bangalore">
+                    Bangalore
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- ANIMAL TYPE -->
+
+        <div class="animal-filters">
+
+            <button class="animal-filter active"
+                    data-type="all">
+
+                All Animals
+
+            </button>
+
+            <button class="animal-filter"
+                    data-type="dog">
+
+                🐶 Dogs
+
+            </button>
+
+            <button class="animal-filter"
+                    data-type="cat">
+
+                🐱 Cats
+
+            </button>
+
+            <button class="animal-filter"
+                    data-type="other">
+
+                🐰 Others
+
+            </button>
+
+        </div>
+
+
+
+        <!-- RESULTS -->
+
+        <div class="adoption-results-header">
+
+            <div>
+
+                <span class="section-label">
+                    ADOPTION LISTING
+                </span>
+
+                <h2>
+                    Meet your new friend
+                </h2>
+
+            </div>
+
+
+            <span id="animalCount">
+                Loading listings...
+            </span>
+
+        </div>
+
+
+
+        <!-- =====================================
+             ANIMAL GRID
+        ====================================== -->
+
+        <div class="animal-grid"
+             id="animalGrid">
+            <!-- Listings are loaded from MongoDB through /api/adoption. -->
+        </div>
+
+        <!-- NO RESULTS -->
+
+        <div class="animal-no-results"
+             id="animalNoResults">
+
+            <div>
+                🐾
+            </div>
+
+            <h3>
+                No animals found
+            </h3>
+
+            <p>
+                Try another name, animal type or location.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     ADOPTION PROCESS
+========================================= -->
+
+<section class="adoption-process">
+
+    <div class="container">
+
+        <div class="process-heading">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                Adoption made simple.
+            </h2>
+
+            <p>
+                Finding your new companion should be a
+                joyful experience.
+            </p>
+
+        </div>
+
+
+        <div class="process-grid">
+
+
+            <div class="process-card">
+
+                <div class="process-number">
+                    01
+                </div>
+
+                <div class="process-icon">
+                    🔎
+                </div>
+
+                <h3>
+                    Find an animal
+                </h3>
+
+                <p>
+                    Browse animals and find one whose personality
+                    matches your home.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="process-number">
+                    02
+                </div>
+
+                <div class="process-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    Learn about them
+                </h3>
+
+                <p>
+                    Read about their personality, health,
+                    requirements and story.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="process-number">
+                    03
+                </div>
+
+                <div class="process-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Apply
+                </h3>
+
+                <p>
+                    Submit an adoption application to the
+                    organization caring for them.
+                </p>
+
+            </div>
+
+
+            <div class="process-card">
+
+                <div class="process-number">
+                    04
+                </div>
+
+                <div class="process-icon">
+                    🏠
+                </div>
+
+                <h3>
+                    Welcome home
+                </h3>
+
+                <p>
+                    Complete the process and give your new
+                    friend a forever home.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="adoption-cta">
+
+    <div class="container">
+
+        <div class="adoption-cta-content">
+
+            <span>
+                🐾
+            </span>
+
+            <h2>
+                Can't adopt right now?
+            </h2>
+
+            <p>
+                You can still make a difference by supporting
+                animal welfare campaigns.
+            </p>
+
+            <a href="causes.html"
+               class="adoption-cta-button">
+
+                Support Animal Welfare →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     ANIMAL DETAILS MODAL
+========================================= -->
+
+<div class="animal-modal"
+     id="animalModal">
+
+    <div class="animal-modal-content">
+
+        <button class="animal-modal-close"
+                onclick="closeAnimal()">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-animal-icon"
+             id="modalAnimalIcon">
+
+            🐶
+
+        </div>
+
+
+        <span class="section-label">
+            ADOPTION PROFILE
+        </span>
+
+
+        <h2 id="modalAnimalName">
+            Bruno
+        </h2>
+
+
+        <p id="modalAnimalText">
+
+            Friendly, playful and loves being around people.
+
+        </p>
+
+
+        <div class="modal-info-grid">
+
+            <div>
+
+                <strong>
+                    Breed
+                </strong>
+
+                <span id="modalBreed">
+                    Labrador Mix
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Age
+                </strong>
+
+                <span id="modalAge">
+                    2 years
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Gender
+                </strong>
+
+                <span id="modalGender">
+                    Male
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Location
+                </strong>
+
+                <span id="modalLocation">
+                    Pune
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="adoption-requirements">
+
+            <h3>
+                Adoption requirements
+            </h3>
+
+            <ul>
+
+                <li>
+                    Safe and suitable living environment
+                </li>
+
+                <li>
+                    Willingness to provide regular care
+                </li>
+
+                <li>
+                    Responsible pet ownership
+                </li>
+
+                <li>
+                    Follow-up with the shelter
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <button class="apply-adoption"
+                onclick="applyForAdoption()">
+
+            Apply for Adoption →
+
+        </button>
+
+        <form id="adoptionApplicationForm" class="adoption-application-form" hidden>
+            <h3>Adoption application</h3>
+            <p>Tell the organisation a little about yourself.</p>
+            <label for="adoptionPhone">Phone number</label>
+            <input id="adoptionPhone" name="phone" type="tel" required maxlength="20" placeholder="Your contact number">
+            <label for="adoptionAddress">Address</label>
+            <textarea id="adoptionAddress" name="address" required maxlength="500" placeholder="Your full address"></textarea>
+            <label for="adoptionMessage">Why would you like to adopt?</label>
+            <textarea id="adoptionMessage" name="message" required maxlength="1500" placeholder="Tell us about the home you can provide"></textarea>
+            <label for="adoptionExperience">Previous pet-care experience (optional)</label>
+            <textarea id="adoptionExperience" name="experience" maxlength="1500" placeholder="Any experience with pets"></textarea>
+            <button class="apply-adoption" type="submit">Submit application →</button>
+            <p id="adoptionFormMessage" role="status"></p>
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+
+            <a href="../index.html"
+               class="logo footer-logo">
+
+                <span class="logo-icon">
+                    K
+                </span>
+
+                <span>
+                    Kind<span>Link</span>
+                </span>
+
+            </a>
+
+            <p>
+                Connecting people, communities and organizations
+                to create meaningful social impact.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Explore
+            </h4>
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="causes.html">
+                Causes
+            </a>
+
+            <a href="emergency.html">
+                Emergency
+            </a>
+
+            <a href="adoption.html">
+                Adoption
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                Get Involved
+            </h4>
+
+            <a href="volunteer.html">
+                Volunteer
+            </a>
+
+            <a href="causes.html">
+                Donate
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>
+                KindLink
+            </h4>
+
+            <a href="about.html">
+                About Us
+            </a>
+
+            <a href="stories.html">
+                Stories
+            </a>
+
+            <a href="organisation-register.html">
+                Organizations
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="container footer-bottom">
+
+        <p>
+            © 2026 KindLink. Mini Project.
+        </p>
+
+        <p>
+            HTML5 • CSS3 • JavaScript
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script src="../js/main.js"></script>
+<script src="../js/adoption.js"></script>
+
+</body>
+
+</html>

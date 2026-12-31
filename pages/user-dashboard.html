@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        User Dashboard | KindLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="../css/user-dashboard.css"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     TOPBAR
+========================================== -->
+
+<header class="topbar">
+
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            Kind<span>Link</span>
+
+        </a>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+
+        <button
+            class="notification-btn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span>3</span>
+
+        </button>
+
+
+        <div class="user-box">
+
+
+            <div
+                class="user-avatar"
+                id="topUserAvatar"
+            >
+                KL
+            </div>
+
+
+            <div>
+
+                <strong id="topUserName">
+                    KindLink User
+                </strong>
+
+                <small>
+                    KindLink User
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+    </div>
+
+
+</header>
+
+
+
+<!-- ==========================================
+     DASHBOARD LAYOUT
+========================================== -->
+
+<div class="dashboard-layout">
+
+
+    <!-- ======================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="#"
+                class="sidebar-link active"
+                data-section="overview"
+            >
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Overview
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="donations"
+            >
+
+                <i class="fa-solid fa-hand-holding-heart"></i>
+
+                My Donations
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="volunteer"
+            >
+
+                <i class="fa-solid fa-people-group"></i>
+
+                Volunteering
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="adoption"
+            >
+
+                <i class="fa-solid fa-paw"></i>
+
+                Adoption
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="emergency"
+            >
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Emergency Help
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="saved"
+            >
+
+                <i class="fa-solid fa-bookmark"></i>
+
+                Saved Causes
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="profile"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+                Profile
+
+            </a>
+
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+
+            <a href="../index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Back to Website
+
+            </a>
+
+
+            <button
+                id="logoutBtn"
+                type="button"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ======================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="dashboard-main">
+
+
+
+        <!-- ==================================
+             OVERVIEW
+        ================================== -->
+
+        <section
+            class="dashboard-section active-section"
+            id="overview"
+        >
+
+
+            <div class="welcome-row">
+
+
+                <div>
+
+                    <span class="small-label">
+                        User Dashboard
+                    </span>
+
+
+                    <h1>
+
+                        Welcome back,
+
+                        <span id="welcomeUserName">
+                            User
+                        </span>
+
+                        👋
+
+                    </h1>
+
+
+                    <p>
+                        Here's an overview of your KindLink impact.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="causes.html"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Support a Cause
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 STATS
+            ================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- DONATIONS -->
+
+                <article class="stat-card">
+
+
+                    <div class="stat-icon donation-icon">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Donated
+                        </span>
+
+
+                        <strong id="totalDonatedAmount">
+                            ₹0
+                        </strong>
+
+
+                        <small id="donationCampaignCount">
+                            Across 0 campaigns
+                        </small>
+
+                    </div>
+
+
+                </article>
+
+
+
+                <!-- VOLUNTEER -->
+
+                <article class="stat-card">
+
+
+                    <div class="stat-icon volunteer-icon">
+
+                        <i class="fa-solid fa-people-group"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Volunteer Activities
+                        </span>
+
+
+                        <strong id="volunteerActivityCount">
+                            0
+                        </strong>
+
+
+                        <small>
+                            Applications submitted
+                        </small>
+
+                    </div>
+
+
+                </article>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 OVERVIEW GRID
+            ================================== -->
+
+            <div class="overview-grid">
+
+
+                <!-- RECENT ACTIVITY -->
+
+                <section class="dashboard-card">
+
+
+                    <div class="card-heading">
+
+
+                        <div>
+
+                            <span>
+                                Recent Activity
+                            </span>
+
+
+                            <h2>
+                                Your Impact
+                            </h2>
+
+                        </div>
+
+
+                        <button
+                            class="text-btn"
+                            type="button"
+                        >
+                            View All
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div class="activity-list">
+
+                        <div id="activityEmpty" class="empty-state">
+                            Your recent activity will appear here.
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- IMPACT SCORE -->
+
+                <section class="dashboard-card impact-score-card">
+
+
+                    <span class="card-label">
+                        KindLink Impact
+                    </span>
+
+
+                    <div class="impact-circle">
+
+
+                        <div>
+
+                            <strong>
+                                72
+                            </strong>
+
+
+                            <span>
+                                / 100
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <h3>
+                        Great progress!
+                    </h3>
+
+
+                    <p>
+
+                        Your donations, volunteering and community
+                        participation are helping you build your
+                        KindLink impact score.
+
+                    </p>
+
+
+
+                    <div class="impact-level">
+
+
+                        <div>
+
+                            <span>
+                                Impact Level
+                            </span>
+
+                            <strong>
+                                Active Contributor
+                            </strong>
+
+                        </div>
+
+
+                        <div class="level-bar">
+
+                            <span></span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 RECOMMENDED
+            ================================== -->
+
+            <section class="dashboard-card recommended-section">
+
+
+                <div class="card-heading">
+
+
+                    <div>
+
+                        <span>
+                            Recommended For You
+                        </span>
+
+
+                        <h2>
+                            Causes you may care about
+                        </h2>
+
+                    </div>
+
+
+                    <a href="causes.html">
+                        Explore Causes
+                    </a>
+
+
+                </div>
+
+
+
+                <div class="recommendation-grid">
+
+
+                    <!-- EDUCATION -->
+
+                    <article class="recommendation-card">
+
+
+                        <div class="recommendation-icon">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Education
+                            </span>
+
+
+                            <h3>
+                                School Kits for Children
+                            </h3>
+
+
+                            <p>
+
+                                Help provide learning materials
+                                to students.
+
+                            </p>
+
+                        </div>
+
+
+                        <a href="causes.html">
+                            Donate
+                        </a>
+
+
+                    </article>
+
+
+
+                    <!-- ENVIRONMENT -->
+
+                    <article class="recommendation-card">
+
+
+                        <div class="recommendation-icon">
+
+                            <i class="fa-solid fa-leaf"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Environment
+                            </span>
+
+
+                            <h3>
+                                Plant Trees, Protect Tomorrow
+                            </h3>
+
+
+                            <p>
+
+                                Join a community plantation
+                                campaign.
+
+                            </p>
+
+                        </div>
+
+
+                        <a href="volunteer.html">
+                            Volunteer
+                        </a>
+
+
+                    </article>
+
+
+
+                    <!-- ANIMALS -->
+
+                    <article class="recommendation-card">
+
+
+                        <div class="recommendation-icon">
+
+                            <i class="fa-solid fa-paw"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Animals
+                            </span>
+
+
+                            <h3>
+                                Give a Pet a Home
+                            </h3>
+
+
+                            <p>
+
+                                Explore animals currently
+                                available for adoption.
+
+                            </p>
+
+                        </div>
+
+
+                        <a href="adoption.html">
+                            Explore
+                        </a>
+
+
+                    </article>
+
+
+                </div>
+
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             MY DONATIONS
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="donations"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <span>
+                        Your Contributions
+                    </span>
+
+
+                    <h1>
+                        My Donations
+                    </h1>
+
+
+                    <p>
+
+                        View your donation activity
+                        and supported campaigns.
+
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="causes.html"
+                    class="primary-btn"
+                >
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Donate Again
+
+                </a>
+
+
+            </div>
+
+
+
+            <div class="table-card">
+
+
+                <div class="responsive-table">
+
+
+                    <table>
+
+
+                        <thead>
+
+
+                            <tr>
+
+                                <th>
+                                    Campaign
+                                </th>
+
+                                <th>
+                                    Organisation
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+
+                        </thead>
+
+
+
+                        <tbody id="donationTableBody">
+
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    style="text-align:center;"
+                                >
+
+                                    Loading your donations...
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             VOLUNTEERING
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="volunteer"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <span>
+                        Volunteer Journey
+                    </span>
+
+
+                    <h1>
+                        My Volunteer Applications
+                    </h1>
+
+
+                    <p>
+
+                        Track your applications
+                        and volunteer activities.
+
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="volunteer.html"
+                    class="primary-btn"
+                >
+                    Find Opportunities
+                </a>
+
+
+            </div>
+
+
+
+            <div
+    class="application-grid"
+    id="userVolunteerApplications"
+>
+
+    <article class="application-card">
+
+        <div class="application-top">
+
+            <span class="category">
+                Loading
+            </span>
+
+            <span class="status pending">
+                Please wait
+            </span>
+
+        </div>
+
+
+        <h3>
+            Loading volunteer applications...
+        </h3>
+
+
+        <p class="organisation">
+            KindLink
+        </p>
+
+    </article>
+
+</div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             ADOPTION
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="adoption"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <span>
+                        Animal Adoption
+                    </span>
+
+
+                    <h1>
+                        My Adoption Applications
+                    </h1>
+
+
+                    <p>
+                        Track animals you have applied to adopt.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="adoption.html"
+                    class="primary-btn"
+                >
+                    Explore Animals
+                </a>
+
+
+            </div>
+
+
+
+            <div id="myAdoptionApplications" class="adoption-applications-list">
+                <p>Loading your adoption applications...</p>
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             EMERGENCY
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="emergency"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <span>
+                        Emergency Response
+                    </span>
+
+
+                    <h1>
+                        My Emergency Participation
+                    </h1>
+
+
+                    <p>
+
+                        Track relief and emergency
+                        activities you joined.
+
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="emergency.html"
+                    class="primary-btn"
+                >
+                    View Emergencies
+                </a>
+
+
+            </div>
+
+
+
+            <div class="application-grid">
+
+
+                <article class="application-card emergency-card">
+
+
+                    <div class="application-top">
+
+
+                        <span class="emergency-label">
+                            Flood Relief
+                        </span>
+
+
+                        <span class="status accepted">
+                            Registered
+                        </span>
+
+
+                    </div>
+
+
+                    <h3>
+                        Assam Flood Relief
+                    </h3>
+
+
+                    <p class="organisation">
+                        Rapid Relief Network
+                    </p>
+
+
+                    <div class="application-info">
+
+
+                        <p>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Assam
+
+                        </p>
+
+
+                        <p>
+
+                            <i class="fa-solid fa-box"></i>
+
+                            Relief Distribution
+
+                        </p>
+
+
+                    </div>
+
+
+                </article>
+
+
+
+                <article class="application-card emergency-card">
+
+
+                    <div class="application-top">
+
+
+                        <span class="emergency-label">
+                            Relief Support
+                        </span>
+
+
+                        <span class="status completed">
+                            Completed
+                        </span>
+
+
+                    </div>
+
+
+                    <h3>
+                        Community Emergency Supply Drive
+                    </h3>
+
+
+                    <p class="organisation">
+                        Helping Hands Foundation
+                    </p>
+
+
+                    <div class="application-info">
+
+
+                        <p>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Delhi
+
+                        </p>
+
+
+                        <p>
+
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+
+                            Supplies Donated
+
+                        </p>
+
+
+                    </div>
+
+
+                </article>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             SAVED CAUSES
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="saved"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <span>
+                        Saved For Later
+                    </span>
+
+
+                    <h1>
+                        Saved Causes
+                    </h1>
+
+
+                    <p>
+
+                        Causes and campaigns
+                        you want to revisit.
+
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="causes.html"
+                    class="primary-btn"
+                >
+                    Explore More
+                </a>
+
+
+            </div>
+
+
+
+            <div class="saved-grid">
+
+
+                <article class="saved-card">
+
+
+                    <div class="saved-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+
+                    <span>
+                        Education
+                    </span>
+
+
+                    <h3>
+                        Education for Every Child
+                    </h3>
+
+
+                    <p>
+                        Helping Hands Foundation
+                    </p>
+
+
+                    <div class="saved-actions">
+
+
+                        <a href="causes.html">
+                            Donate
+                        </a>
+
+
+                        <button type="button">
+
+                            <i class="fa-solid fa-bookmark"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </article>
+
+
+
+                <article class="saved-card">
+
+
+                    <div class="saved-icon">
+
+                        <i class="fa-solid fa-leaf"></i>
+
+                    </div>
+
+
+                    <span>
+                        Environment
+                    </span>
+
+
+                    <h3>
+                        Plant Trees, Protect Tomorrow
+                    </h3>
+
+
+                    <p>
+                        Green Future Collective
+                    </p>
+
+
+                    <div class="saved-actions">
+
+
+                        <a href="volunteer.html">
+                            Volunteer
+                        </a>
+
+
+                        <button type="button">
+
+                            <i class="fa-solid fa-bookmark"></i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </article>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             PROFILE
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="profile"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <span>
+                        Account Settings
+                    </span>
+
+
+                    <h1>
+                        My Profile
+                    </h1>
+
+
+                    <p>
+
+                        Manage your personal information
+                        and interests.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="profile-card">
+
+
+
+                <!-- PROFILE HEADER -->
+
+                <div class="profile-top">
+
+
+                    <div
+                        class="large-avatar"
+                        id="profileAvatar"
+                    >
+                        KL
+                    </div>
+
+
+                    <div>
+
+
+                        <h2 id="profileFullName">
+                            KindLink User
+                        </h2>
+
+
+                        <p>
+                            KindLink Member
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PROFILE FORM -->
+
+                <form id="profileForm">
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+
+                            <label for="profileName">
+                                Name
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="profileName"
+                            >
+
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+
+                            <label for="profileEmail">
+                                Email
+                            </label>
+
+
+                            <input
+                                type="email"
+                                id="profileEmail"
+                                readonly
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+
+                            <label for="profilePhone">
+                                Phone
+                            </label>
+
+
+                            <input
+                                type="tel"
+                                id="profilePhone"
+                            >
+
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+
+                            <label for="profileRole">
+                                Account Type
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="profileRole"
+                                readonly
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="interest-section">
+
+
+                        <label>
+                            Interests
+                        </label>
+
+
+
+                        <div class="interest-tags">
+
+
+                            <button
+                                type="button"
+                                class="interest active"
+                            >
+                                Education
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="interest active"
+                            >
+                                Volunteering
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="interest active"
+                            >
+                                Animals
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="interest"
+                            >
+                                Environment
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="interest"
+                            >
+                                Emergency Help
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn save-profile"
+                    >
+
+                        Save Changes
+
+                    </button>
+
+
+                    <small id="profileMessage"></small>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     LOGOUT MODAL
+========================================== -->
+
+<div
+    class="modal-overlay"
+    id="logoutModal"
+>
+
+
+    <div class="logout-modal">
+
+
+        <div class="logout-icon">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+        </div>
+
+
+        <h2>
+            Logout from KindLink?
+        </h2>
+
+
+        <p>
+            You will return to the KindLink login page.
+        </p>
+
+
+
+        <div class="logout-actions">
+
+
+            <button
+                id="cancelLogout"
+                type="button"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                id="confirmLogout"
+                type="button"
+            >
+                Logout
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+
+<script src="../js/user-dashboard.js"></script>
+
+
+</body>
+
+</html>

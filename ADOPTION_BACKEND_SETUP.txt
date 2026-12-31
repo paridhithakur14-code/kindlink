@@ -1,0 +1,34 @@
+KINDLINK - ADOPTION MODULE SETUP
+
+The adoption module now includes:
+- Organisation-owned animal listings stored in MongoDB
+- Public adoption listings and statistics
+- User adoption application submission
+- User dashboard application tracking
+- Organisation dashboard listing management
+- Organisation application review and approve/reject actions
+
+API endpoints:
+GET    /api/adoption
+GET    /api/adoption/stats
+POST   /api/adoption                       (organisation JWT)
+GET    /api/adoption/organisation/animals  (organisation JWT)
+POST   /api/adoption/apply                 (user JWT)
+GET    /api/adoption/my-applications       (user JWT)
+GET    /api/adoption/organisation/applications (organisation JWT)
+PATCH  /api/adoption/organisation/applications/:applicationId (organisation JWT)
+
+Run locally:
+1. Open the project folder in VS Code.
+2. In a terminal: cd server
+3. Run: npm install
+4. Ensure server/.env contains a valid MONGO_URI and JWT_SECRET.
+5. Run: npm run dev
+6. Open http://localhost:5000/pages/adoption.html
+
+Important:
+- Do not publish or share server/.env. It contains private credentials.
+- Existing adoption records created before this update may have organisation=null.
+  Those legacy records remain visible publicly, but cannot receive in-app applications
+  until an organisation republishes/recreates the listing under its account.
+- This module does not process payments; adoption applications are requests, not payments.

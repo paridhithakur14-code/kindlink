@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Causes | KindLink</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/causes.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="../index.html"
+           class="logo">
+
+            <span class="logo-icon">K</span>
+
+            <span>
+                Kind<span>Link</span>
+            </span>
+
+        </a>
+
+
+        <nav class="nav-menu"
+             id="navMenu">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="causes.html"
+               class="active">
+                Causes
+            </a>
+
+            <a href="emergency.html">
+                Emergency
+            </a>
+
+            <a href="adoption.html">
+                Adoption
+            </a>
+
+            <a href="volunteer.html">
+                Volunteer
+            </a>
+
+            <a href="stories.html">
+                Stories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="#campaigns"
+               class="donate-btn">
+                Donate
+            </a>
+
+            <a href="login.html"
+               class="login-btn">
+                Login
+            </a>
+
+        </div>
+
+
+        <button class="menu-toggle"
+                id="menuToggle">
+
+            ☰
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     PAGE HERO
+========================================= -->
+
+<section class="causes-hero">
+
+    <div class="container">
+
+        <div class="causes-hero-content">
+
+            <span class="section-label">
+                EXPLORE & SUPPORT
+            </span>
+
+            <h1>
+
+                Find a cause
+
+                <span>
+                    worth caring about.
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Discover campaigns, organizations and opportunities
+                where your support can create meaningful change.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CAUSES BROWSER
+========================================= -->
+
+<section class="causes-browser"
+         id="campaigns">
+
+    <div class="container">
+
+
+        <!-- =====================================
+             SEARCH + SORT
+        ====================================== -->
+
+        <div class="causes-toolbar">
+
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <span>
+                    🔎
+                </span>
+
+                <input
+                    type="text"
+                    id="causeSearch"
+                    placeholder="Search campaigns, organisations, locations...">
+
+            </div>
+
+
+            <!-- Sort -->
+
+            <select id="sortCauses">
+
+                <option value="latest">
+                    Sort: Latest
+                </option>
+
+                <option value="progress">
+                    Most Funded
+                </option>
+
+                <option value="goal">
+                    Highest Goal
+                </option>
+
+            </select>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             CATEGORY FILTERS
+        ====================================== -->
+
+        <div class="category-filters">
+
+
+            <button
+                class="category-btn active"
+                data-category="all">
+
+                All Causes
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Education">
+
+                📚 Education
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Healthcare">
+
+                🏥 Healthcare
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Animals">
+
+                🐾 Animal Welfare
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Environment">
+
+                🌱 Environment
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Community">
+
+                🤝 Community
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Women Empowerment">
+
+                👩 Women Empowerment
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Child Welfare">
+
+                🧒 Child Welfare
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Disaster Relief">
+
+                🚨 Disaster Relief
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Other">
+
+                💚 Other
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             RESULTS HEADER
+        ====================================== -->
+
+        <div class="results-header">
+
+            <h2>
+                Active Campaigns
+            </h2>
+
+            <span id="resultCount">
+                Loading campaigns...
+            </span>
+
+        </div>
+
+
+
+        <!-- =====================================
+             LOADING STATE
+        ====================================== -->
+
+        <div class="campaign-loading"
+             id="campaignLoading">
+
+            <div class="loading-spinner">
+            </div>
+
+            <p>
+                Loading campaigns...
+            </p>
+
+        </div>
+
+
+
+        <!-- =====================================
+             ERROR STATE
+        ====================================== -->
+
+        <div class="campaign-error"
+             id="campaignError">
+
+            <div class="error-icon">
+                ⚠️
+            </div>
+
+            <h3>
+                Unable to load campaigns
+            </h3>
+
+            <p id="campaignErrorMessage">
+                Please make sure the KindLink server is running.
+            </p>
+
+            <button
+                type="button"
+                id="retryCampaigns">
+
+                Try Again
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =====================================
+             DYNAMIC CAMPAIGNS
+        ====================================== -->
+
+        <div class="campaign-grid"
+             id="campaignGrid">
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             NO RESULTS
+        ====================================== -->
+
+        <div class="no-results"
+             id="noResults">
+
+            <div>
+                🔎
+            </div>
+
+            <h3>
+                No causes found
+            </h3>
+
+            <p>
+                Try searching for another campaign or category.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     CTA
+========================================= -->
+
+<section class="causes-cta">
+
+    <div class="container">
+
+        <div class="causes-cta-content">
+
+            <span class="cta-heart">
+                ♥
+            </span>
+
+            <h2>
+
+                Don't just care.
+
+                <br>
+
+                Take action.
+
+            </h2>
+
+
+            <p>
+                Your contribution can become someone's hope.
+            </p>
+
+
+            <div class="cta-buttons">
+
+                <a href="volunteer.html"
+                   class="btn btn-light">
+
+                    Become a Volunteer
+
+                </a>
+
+
+                <a href="../index.html"
+                   class="btn btn-outline-light">
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     DONATION MODAL
+========================================= -->
+
+<div class="modal"
+     id="donationModal">
+
+    <div class="modal-content">
+
+
+        <button
+            class="modal-close"
+            onclick="closeDonation()">
+
+            ×
+
+        </button>
+
+
+        <div class="modal-icon">
+            💚
+        </div>
+
+
+        <h2>
+            Support this cause
+        </h2>
+
+
+        <p id="donationCause">
+            Cause name
+        </p>
+
+
+        <div class="donation-options">
+
+
+            <button
+                type="button"
+                onclick="selectAmount(100)">
+
+                ₹100
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectAmount(500)">
+
+                ₹500
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectAmount(1000)">
+
+                ₹1,000
+
+            </button>
+
+
+            <button
+                type="button"
+                onclick="selectAmount(2000)">
+
+                ₹2,000
+
+            </button>
+
+
+        </div>
+
+
+        <input
+            type="number"
+            id="customAmount"
+            min="1"
+            placeholder="Enter custom amount">
+
+
+        <button
+            class="modal-donate"
+            type="button"
+            onclick="processDonation()">
+
+            Continue Donation →
+
+        </button>
+
+
+        <small>
+
+            
+            Real payment-gateway processing can be enabled separately.
+
+        </small>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="footer">
+
+    <div class="container footer-grid">
+
+
+        <div class="footer-brand">
+
+            <a href="../index.html"
+               class="logo footer-logo">
+
+                <span class="logo-icon">
+                    K
+                </span>
+
+                <span>
+                    Kind<span>Link</span>
+                </span>
+
+            </a>
+
+
+            <p>
+
+                A unified platform connecting people,
+                communities and organizations to create
+                meaningful social impact.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                Explore
+            </h4>
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="causes.html">
+                Causes
+            </a>
+
+            <a href="emergency.html">
+                Emergency
+            </a>
+
+            <a href="adoption.html">
+                Adoption
+            </a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                Get Involved
+            </h4>
+
+            <a href="volunteer.html">
+                Volunteer
+            </a>
+
+            <a href="adoption.html">
+                Adopt
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h4>
+                KindLink
+            </h4>
+
+            <a href="about.html">
+                About Us
+            </a>
+
+            <a href="stories.html">
+                Stories
+            </a>
+
+            <a href="organisation-register.html">
+                Organisations
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="container footer-bottom">
+
+        <p>
+            © 2026 KindLink. Mini Project.
+        </p>
+
+        <p>
+            HTML5 • CSS3 • JavaScript
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="../js/main.js"></script>
+
+
+<script src="../js/causes.js"></script>
+
+
+</body>
+
+</html>

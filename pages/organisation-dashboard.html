@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Organisation Dashboard | KindLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../css/organisation-dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     TOPBAR
+========================================== -->
+
+<header class="topbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+            Kind<span>Link</span>
+        </a>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+        <button
+            class="notification-btn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span>4</span>
+
+        </button>
+
+
+        <div class="organisation-user">
+
+            <div
+                class="organisation-avatar"
+                id="topOrganisationAvatar"
+            >
+                KL
+            </div>
+
+
+            <div>
+
+                <strong id="topOrganisationName">
+                    KindLink Organisation
+                </strong>
+
+                <small id="topOrganisationStatus">
+                    Organisation
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="menu-btn"
+            id="menuBtn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==========================================
+     DASHBOARD
+========================================== -->
+
+<div class="dashboard-layout">
+
+
+    <!-- ======================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="#"
+                class="sidebar-link active"
+                data-section="overview"
+            >
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Overview
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="campaigns"
+            >
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Campaigns
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="volunteers"
+            >
+
+                <i class="fa-solid fa-people-group"></i>
+
+                Volunteers
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="adoptions"
+            >
+
+                <i class="fa-solid fa-paw"></i>
+
+                Adoption
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="emergencies"
+            >
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Emergencies
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="applications"
+            >
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Applications
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="stories"
+            >
+
+                <i class="fa-solid fa-book-open"></i>
+
+                Stories
+
+            </a>
+
+
+            <a
+                href="#"
+                class="sidebar-link"
+                data-section="profile"
+            >
+
+                <i class="fa-solid fa-building"></i>
+
+                Organisation Profile
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Back to Website
+
+            </a>
+
+
+            <button
+                id="logoutBtn"
+                type="button"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ======================================
+         MAIN
+    ====================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- ==================================
+             OVERVIEW
+        ================================== -->
+
+        <section
+            class="dashboard-section active-section"
+            id="overview"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Organisation Dashboard
+                    </span>
+
+                    <h1>
+
+                        Welcome back,
+
+                        <span id="welcomeOrganisationName">
+                            Organisation
+                        </span>
+
+                        👋
+
+                    </h1>
+
+                    <p>
+                        Manage your organisation's KindLink activity.
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="verified-status"
+                    id="verificationStatus"
+                >
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    Pending
+
+                </span>
+
+            </div>
+
+
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Funds Raised
+                        </span>
+
+                        <strong id="totalFundsRaised">
+                            ₹0
+                        </strong>
+
+                        <small>
+                            Across your campaigns
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-people-group"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Volunteers
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <small>
+                            Registered supporters
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Active Campaigns
+                        </span>
+
+                        <strong id="activeCampaignCount">
+                            0
+                        </strong>
+
+                        <small>
+                            Current fundraisers
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-users-viewfinder"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            People Reached
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <small>
+                            Estimated impact
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+
+            <!-- OVERVIEW GRID -->
+
+            <div class="overview-grid">
+
+
+                <!-- RECENT ACTIVITY -->
+
+                <section class="card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <span>
+                                Recent Activity
+                            </span>
+
+                            <h2>
+                                Latest Updates
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-list">
+
+
+                        <article class="activity-item">
+
+                            <div class="activity-icon">
+
+                                <i class="fa-solid fa-bullhorn"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Campaign management connected
+                                </strong>
+
+                                <p>
+                                    Create campaigns directly from your dashboard.
+                                </p>
+
+                                <span>
+                                    KindLink
+                                </span>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="activity-item">
+
+                            <div class="activity-icon">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Organisation authentication active
+                                </strong>
+
+                                <p>
+                                    Your dashboard is protected using JWT.
+                                </p>
+
+                                <span>
+                                    Backend connected
+                                </span>
+
+                            </div>
+
+                        </article>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- QUICK ACTIONS -->
+
+                <section class="card quick-actions">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <span>
+                                Quick Actions
+                            </span>
+
+                            <h2>
+                                Create & Manage
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="quick-btn"
+                        type="button"
+                        data-open="campaignModal"
+                    >
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Create Campaign
+
+                    </button>
+
+
+                    <button
+                        class="quick-btn"
+                        type="button"
+                        data-open="volunteerModal"
+                    >
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Add Volunteer Opportunity
+
+                    </button>
+
+
+                    <button
+                        class="quick-btn"
+                        type="button"
+                        data-open="animalModal"
+                    >
+
+                        <i class="fa-solid fa-paw"></i>
+
+                        Add Animal Listing
+
+                    </button>
+
+
+                    <button
+                        class="quick-btn emergency-action"
+                        type="button"
+                        data-open="emergencyModal"
+                    >
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        Report Emergency
+
+                    </button>
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- CAMPAIGN PERFORMANCE -->
+
+            <section class="card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span>
+                            Campaign Performance
+                        </span>
+
+                        <h2>
+                            Active Fundraisers
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        class="text-btn"
+                        type="button"
+                        data-go="campaigns"
+                    >
+                        View All
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="performance-list"
+                    id="overviewCampaignList"
+                >
+
+                    <p>
+                        Your latest campaigns will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             CAMPAIGNS
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="campaigns"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Fundraising
+                    </span>
+
+                    <h1>
+                        Campaign Management
+                    </h1>
+
+                    <p>
+                        Create and manage social-impact campaigns.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    type="button"
+                    data-open="campaignModal"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Create Campaign
+
+                </button>
+
+            </div>
+
+
+
+            <!-- REAL MONGODB CAMPAIGNS -->
+
+            <div
+                class="management-grid"
+                id="organisationCampaignList"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+
+                    <h3>
+                        Loading campaigns...
+                    </h3>
+
+                    <p>
+                        Please wait while we load your campaigns.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             VOLUNTEERS
+        ================================== -->
+       
+<section
+    class="dashboard-section"
+    id="volunteers"
+>
+
+    <div class="page-heading">
+
+        <div>
+
+            <span>
+                Volunteer Management
+            </span>
+
+            <h1>
+                Volunteer Opportunities
+            </h1>
+
+            <p>
+                Create opportunities and connect with volunteers.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            type="button"
+            data-open="volunteerModal"
+        >
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Opportunity
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="management-grid"
+        id="organisationVolunteerList"
+    >
+
+        <div class="empty-state">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <h3>
+                Loading opportunities...
+            </h3>
+
+            <p>
+                Please wait while we load your volunteer opportunities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- ==================================
+             ADOPTION
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="adoptions"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Animal Welfare
+                    </span>
+
+                    <h1>
+                        Adoption Listings
+                    </h1>
+
+                    <p>
+                        Manage animals available for adoption.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    type="button"
+                    data-open="animalModal"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Animal
+
+                </button>
+
+            </div>
+
+
+
+            <form id="organisationAnimalForm" class="table-card" style="margin-bottom:24px;">
+                <h3>Add an animal for adoption</h3>
+                <div class="form-grid">
+                    <label>Name<input name="name" required maxlength="80"></label>
+                    <label>Animal type<select name="type" required><option value="dog">Dog</option><option value="cat">Cat</option><option value="other">Other</option></select></label>
+                    <label>Breed<input name="breed" value="Mixed Breed"></label>
+                    <label>Age<input name="age" required placeholder="e.g. 2 years"></label>
+                    <label>Gender<select name="gender" required><option>Male</option><option>Female</option></select></label>
+                    <label>Location<input name="location" required placeholder="City, State"></label>
+                    <label>Shelter / organisation<input name="shelter" required></label>
+                    <label>Contact<input name="contact" placeholder="Phone or email"></label>
+                    <label>Image URL<input name="image" type="url" placeholder="https://..."></label>
+                    <label style="grid-column:1/-1;">Description<textarea name="description" required maxlength="1500"></textarea></label>
+                </div>
+                <button class="primary-btn" type="submit">Publish adoption listing</button>
+                <p id="organisationAnimalFormMessage" role="status"></p>
+            </form>
+            <div id="organisationAnimalListings" class="animal-grid"><p>Loading your adoption listings...</p></div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             EMERGENCIES
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="emergencies"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Disaster Response
+                    </span>
+
+                    <h1>
+                        Emergency Management
+                    </h1>
+
+                    <p>
+                        Coordinate relief efforts and emergency support.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="danger-btn"
+                    type="button"
+                    data-open="emergencyModal"
+                >
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    Report Emergency
+
+                </button>
+
+            </div>
+
+
+
+            <article class="emergency-management-card">
+
+                <div class="emergency-header">
+
+                    <div>
+
+                        <span class="critical">
+                            Ready
+                        </span>
+
+                        <h2>
+                            Emergency Backend
+                        </h2>
+
+                        <p>
+                            Emergency response tools are ready for the presentation workflow.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             APPLICATIONS
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="applications"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Application Management
+                    </span>
+
+                    <h1>
+                        Applications
+                    </h1>
+
+                    <p>
+                        Review volunteer and adoption applications.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="tab-buttons">
+
+                <button
+                    type="button"
+                    class="application-tab active"
+                    data-tab="volunteerApplications"
+                >
+                    Volunteer Applications
+                </button>
+
+
+                <button
+                    type="button"
+                    class="application-tab"
+                    data-tab="adoptionApplications"
+                >
+                    Adoption Applications
+                </button>
+
+            </div>
+
+
+
+            <div
+    class="application-content active"
+    id="volunteerApplications"
+>
+
+    <div
+        class="table-card"
+        id="organisationVolunteerApplications"
+    >
+
+        <p>
+            Loading volunteer applications...
+        </p>
+
+    </div>
+
+</div>
+
+
+
+            <div
+                class="application-content"
+                id="adoptionApplications"
+            >
+
+                <div class="table-card" id="organisationAdoptionApplications">
+                    <p>Loading adoption applications...</p>
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             STORIES
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="stories"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Impact Stories
+                    </span>
+
+                    <h1>
+                        Stories
+                    </h1>
+
+                    <p>
+                        Publish updates and success stories.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    type="button"
+                    id="newStoryBtn"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Publish Story
+
+                </button>
+
+            </div>
+
+
+            <div class="management-grid">
+
+                <article class="management-card">
+
+                    <span class="category-tag">
+                        Ready
+                    </span>
+
+                    <h3>
+                        Story Management
+                    </h3>
+
+                    <p>
+                        Story publishing tools are ready for the presentation workflow.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================
+             PROFILE
+        ================================== -->
+
+        <section
+            class="dashboard-section"
+            id="profile"
+        >
+
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span>
+                        Organisation Account
+                    </span>
+
+                    <h1>
+                        Organisation Profile
+                    </h1>
+
+                    <p>
+                        View your organisation information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="profile-card">
+
+
+                <div class="organisation-profile-header">
+
+                    <div
+                        class="large-org-avatar"
+                        id="profileOrganisationAvatar"
+                    >
+                        KL
+                    </div>
+
+
+                    <div>
+
+                        <h2 id="profileOrganisationName">
+                            KindLink Organisation
+                        </h2>
+
+                        <p id="profileOrganisationLocation">
+                            Location
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <form id="profileForm">
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Organisation Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileOrganisationNameInput"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Organisation Type
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileOrganisationType"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Official Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="profileEmail"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Phone
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="profilePhone"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Contact Person
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileContactName"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Designation
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileDesignation"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Address
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profileAddress"
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileCity"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                State
+                            </label>
+
+                            <input
+                                type="text"
+                                id="profileState"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Website
+                        </label>
+
+                        <input
+                            type="url"
+                            id="profileWebsite"
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Social Link
+                        </label>
+
+                        <input
+                            type="url"
+                            id="profileSocialLink"
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            About Organisation
+                        </label>
+
+                        <textarea
+                            id="profileDescription"
+                        ></textarea>
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Profile
+                    </button>
+
+
+                    <small id="profileMessage"></small>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     CREATE CAMPAIGN MODAL
+========================================== -->
+
+<div
+    class="modal-overlay"
+    id="campaignModal"
+>
+
+    <div class="form-modal">
+
+
+        <div class="modal-heading">
+
+            <div>
+
+                <span>
+                    Fundraising Campaign
+                </span>
+
+                <h2>
+                    Create Campaign
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close-modal"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <form id="createCampaignForm">
+
+
+            <div class="form-group">
+
+                <label for="campaignTitle">
+                    Campaign Title
+                </label>
+
+                <input
+                    type="text"
+                    id="campaignTitle"
+                    placeholder="Example: Education for Every Child"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="campaignCategory">
+                    Category
+                </label>
+
+
+                <select
+                    id="campaignCategory"
+                    required
+                >
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Education">
+                        Education
+                    </option>
+
+                    <option value="Healthcare">
+                        Healthcare
+                    </option>
+
+                    <option value="Environment">
+                        Environment
+                    </option>
+
+                    <option value="Animals">
+                        Animals
+                    </option>
+
+                    <option value="Community">
+                        Community
+                    </option>
+
+                    <option value="Women Empowerment">
+                        Women Empowerment
+                    </option>
+
+                    <option value="Child Welfare">
+                        Child Welfare
+                    </option>
+
+                    <option value="Disaster Relief">
+                        Disaster Relief
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="campaignDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="campaignDescription"
+                    placeholder="Describe your campaign..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="campaignGoal">
+                    Fundraising Goal (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="campaignGoal"
+                    min="1"
+                    placeholder="50000"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="campaignCity">
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        id="campaignCity"
+                        placeholder="Delhi"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="campaignState">
+                        State
+                    </label>
+
+                    <input
+                        type="text"
+                        id="campaignState"
+                        placeholder="Delhi"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="campaignStartDate">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="campaignStartDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="campaignEndDate">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="campaignEndDate"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="campaignImage">
+                    Image URL
+                </label>
+
+                <input
+                    type="url"
+                    id="campaignImage"
+                    placeholder="https://example.com/image.jpg"
+                >
+
+            </div>
+
+
+
+            <button
+                type="submit"
+                class="primary-btn modal-submit"
+                id="createCampaignSubmitBtn"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Create Campaign
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     VOLUNTEER MODAL
+========================================== -->
+
+<div
+    class="modal-overlay"
+    id="volunteerModal"
+>
+
+    <div class="form-modal">
+
+        <div class="modal-heading">
+
+            <div>
+
+                <span>
+                    Volunteer Opportunity
+                </span>
+
+                <h2>
+                    Add Opportunity
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close-modal"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="createVolunteerForm">
+
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+                <label for="volunteerTitle">
+                    Opportunity Title *
+                </label>
+
+                <input
+                    type="text"
+                    id="volunteerTitle"
+                    placeholder="Teaching Volunteer"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CATEGORY + MODE -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="volunteerCategory">
+                        Category *
+                    </label>
+
+                    <select
+                        id="volunteerCategory"
+                        required
+                    >
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option value="education">
+                            Education
+                        </option>
+
+                        <option value="animals">
+                            Animal Welfare
+                        </option>
+
+                        <option value="environment">
+                            Environment
+                        </option>
+
+                        <option value="community">
+                            Community
+                        </option>
+
+                        <option value="emergency">
+                            Emergency
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="volunteerMode">
+                        Volunteer Mode
+                    </label>
+
+                    <select id="volunteerMode">
+
+                        <option value="onsite">
+                            On-site
+                        </option>
+
+                        <option value="online">
+                            Online
+                        </option>
+
+                        <option value="hybrid">
+                            Hybrid
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- CITY + STATE -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="volunteerCity">
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        id="volunteerCity"
+                        placeholder="Delhi"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="volunteerState">
+                        State
+                    </label>
+
+                    <input
+                        type="text"
+                        id="volunteerState"
+                        placeholder="Delhi"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- SCHEDULE + SLOTS -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="volunteerSchedule">
+                        Schedule
+                    </label>
+
+                    <input
+                        type="text"
+                        id="volunteerSchedule"
+                        placeholder="Weekends / Flexible"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="volunteerSlots">
+                        Volunteers Needed *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="volunteerSlots"
+                        min="1"
+                        value="1"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- SKILLS -->
+
+            <div class="form-group">
+
+                <label for="volunteerSkillsRequired">
+                    Required Skills
+                </label>
+
+                <input
+                    type="text"
+                    id="volunteerSkillsRequired"
+                    placeholder="Teaching, First Aid, Communication"
+                >
+
+                <small>
+                    Separate multiple skills using commas.
+                </small>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="volunteerDescription">
+                    Description *
+                </label>
+
+                <textarea
+                    id="volunteerDescription"
+                    rows="5"
+                    placeholder="Describe the volunteer opportunity..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- IMAGE -->
+
+            <div class="form-group">
+
+                <label for="volunteerImage">
+                    Image URL
+                </label>
+
+                <input
+                    type="url"
+                    id="volunteerImage"
+                    placeholder="https://example.com/image.jpg"
+                >
+
+            </div>
+
+
+            <!-- URGENT -->
+
+            <div class="form-group">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="volunteerUrgent"
+                    >
+
+                    Mark this opportunity as urgent
+
+                </label>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="primary-btn modal-submit"
+                id="createVolunteerSubmitBtn"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Create Opportunity
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     ANIMAL MODAL
+========================================== -->
+
+
+<!-- ==========================================
+     EMERGENCY MODAL
+========================================== -->
+
+
+<!-- ==========================================
+     TOAST
+========================================== -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <div>
+
+        <strong>
+            KindLink
+        </strong>
+
+        <p id="toastMessage">
+            Changes saved.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     LOGOUT MODAL
+========================================== -->
+
+<div
+    class="modal-overlay"
+    id="logoutModal"
+>
+
+    <div class="logout-modal">
+
+
+        <div class="logout-icon">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+        </div>
+
+
+        <h2>
+            Logout from KindLink?
+        </h2>
+
+
+        <p>
+            You will return to the login page.
+        </p>
+
+
+        <div class="logout-actions">
+
+            <button
+                id="cancelLogout"
+                type="button"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                id="confirmLogout"
+                type="button"
+            >
+                Logout
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+
+<script src="../js/organisation-dashboard.js"></script>
+
+
+</body>
+
+</html>
